@@ -23,8 +23,8 @@ Pull up a chair. There’s always room for you here.</p>
 
 
  <div className="flex gap-md my-2">
-                <button className="bg-accent text-white text-xl cursor-pointer rounded-full p-3 transition duration-200 hover:bg-sky-700 "> Order Now </button>
-                <button className="bg-transparent text-xl  border-1 transition duration-200 hover:bg-accent text-black cursor-pointer rounded-full p-2"> Explore Our Menu </button>
+     <button className="bg-accent text-white text-xl cursor-pointer rounded-full p-3 transition-transform duration-200 hover:scale-105 "> Order Now </button>
+                <button className="bg-transparent text-xl  border-1 transition duration-200 hover:scale-105 text-black cursor-pointer rounded-lg p-2"> Explore Our Menu </button>
             </div>
 
             </div>
