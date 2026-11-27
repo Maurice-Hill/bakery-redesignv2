@@ -17,8 +17,9 @@ ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}> {produc
                 <p ref={ref} className={`font-body text-h4 font-medium w-1/2 text-center
  transition-all duration-1200 delay-400 ease-out
 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}> {product.phrase} </p>
-                <button ref={ref} className={`bg-accent max-w-fit text-white font-body font-bold self-center cursor-pointer rounded-full p-3 transition duration-200 hover:bg-sky-700
- transition-all duration-1200 delay-500 ease-out
+                <button ref={ref} className={`bg-accent max-w-fit text-white font-body font-bold self-center cursor-pointer rounded-full p-3
+ [transition:scale_200ms,opacity_1200ms_ease-out_500ms,translate_1200ms_ease-out_500ms]
+hover:scale-105
 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}> View {product.category} </button>
         </div>
 

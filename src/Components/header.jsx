@@ -22,7 +22,7 @@ function Header () {
                     <li><a href="#contact"> Visit Us </a></li>
                 </ul>
 
-                <button className="bg-accent transition duration-200 hover:bg-sky-700 text-white cursor-pointer rounded-full p-2"> Order Now </button>
+                  <button className="bg-accent transition duration-200 hover:scale-105 text-white cursor-pointer rounded-full p-2"> Order Now </button>
             </nav>
 
               {/*Mobile Hamburger*/}
