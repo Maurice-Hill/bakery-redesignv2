@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+
+--color-bg:#FEFEFE;
+--color-secondary:#E8B4B8;
+--color-tertiary:#E8CAB4;
+--color-accent:#D4507A;
+
+
+--font-script: "Pacifico", cursive;
+--font-body: "Montserrat", sans-serif;
+
+
+--text-body: clamp(1.12rem, calc(1.065rem + 0.279vw), 1.40rem);
+--text-h4: clamp(1.50rem, calc(1.420rem + 0.372vw), 1.87rem);
+--text-h3: clamp(2.00rem, calc(1.893rem + 0.496vw), 2.49rem);
+--text-h2: clamp(2.66rem, calc(2.523rem + 0.661vw), 3.32rem);
+--text-h1: clamp(3.55rem, calc(3.363rem + 0.881vw), 4.42rem);
+
+--spacing-xs: clamp(0.250rem, calc(0.217rem + 0.152vw), 0.400rem);
+--spacing-sm: clamp(0.500rem, calc(0.435rem + 0.304vw), 0.800rem);
+--spacing-md: clamp(1.000rem, calc(0.869rem + 0.609vw), 1.600rem);
+--spacing-lg: clamp(2.000rem, calc(1.739rem + 1.218vw), 3.200rem);
+--spacing-xl: clamp(4.000rem, calc(3.478rem + 2.435vw), 6.400rem);
+--spacing-2xl: clamp(8.000rem, calc(6.956rem + 4.870vw), 12.800rem);
+--spacing-3xl: clamp(16.000rem, calc(13.912rem + 9.740vw), 25.600rem);
+}
