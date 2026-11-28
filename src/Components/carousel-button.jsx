@@ -31,24 +31,33 @@ if (viewport.scrollLeft >= lastCardMiddle )
     },[copyStride,,firstCardMiddle,lastCardMiddle])
 
    function scrollBack() {
-        viewportRef.current?.scrollBy({
-            left:-300,
-            behavior:"smooth"
-        });
+         const viewport = viewportRef.current;
+    const card = viewport.querySelector("a");
 
+    if (!viewport || !card) return;
 
- };
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(card.parentElement).gap);
+
+    viewport.scrollBy({
+        left: -(cardWidth + gap),
+        behavior: "smooth"
+    }); };
 
 
     function scrollNext() {
-        viewportRef.current?.scrollBy({
-            left:300,
-            behavior:"smooth"
+       const viewport = viewportRef.current;
+    const card = viewport.querySelector("a");
 
+    if (!viewport || !card) return;
 
-        });
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(card.parentElement).gap);
 
-
+    viewport.scrollBy({
+        left: cardWidth + gap,
+        behavior: "smooth"
+    });
     };
 
 
