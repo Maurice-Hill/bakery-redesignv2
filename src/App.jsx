@@ -6,6 +6,7 @@ import Header from "./Components/header.jsx";
 import Carousel from './Components/carousel.jsx';
 import CarouselViewport from './Components/carousel-viewport.jsx';
 import CarouselTrack from './Components/track.jsx';
+import CarouselControls from './Components/carousel-button.jsx';
 import ProductCard from './Components/productCard.jsx';
 import products from './Data/products.jsx';
 function App() {
@@ -45,13 +46,12 @@ Pull up a chair. There’s always room for you here.</p>
       </section>
 
         <Carousel>
-            <CarouselViewport>
                 <CarouselTrack>
                     {products.map((product) => (
                         <ProductCard key={product.id} product={product}/>
                             ))}
                 </CarouselTrack>
-            </CarouselViewport>
+
         </Carousel>
 
     </>

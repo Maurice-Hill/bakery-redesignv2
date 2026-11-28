@@ -1,8 +1,6 @@
-
-{/* Clips the overflow -- adjust this for responsive behavior */}
-function CarouselViewport({children}) {
+function CarouselViewport({children,viewportRef}) {
     return (
-        <div className="overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth pt-md pb-lg  px-lg ">
+        <div ref={viewportRef} className="overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth pt-md pb-lg  px-lg ">
             {children}
         </div>
     );

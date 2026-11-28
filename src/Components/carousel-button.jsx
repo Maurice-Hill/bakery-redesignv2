@@ -1,5 +1,35 @@
-import { useRef } from "react";
+import RightArrow from "../assets/Baking Icons_Controls_RightArrow.svg?react";
 
-function CarouselButton() {
-    const ref = useRef(null);
+
+function CarouselButtons({viewportRef}) {
+
+ function scrollBack() {
+        viewportRef.current?.scrollBy({
+            left:-300,
+            behavior:"smooth"
+        });
+ }
+
+
+    function scrollNext() {
+        viewportRef.current?.scrollBy({
+            left:300,
+            behavior:"smooth"
+        });
+    }
+
+    return(
+
+        <div className="flex justify-center gap-md p-sm">
+            <button onClick={scrollBack}>  <RightArrow className="w-2xl fill-white stroke-accent text-accent
+ transition:all duration-200
+ hover:scale-105 active:scale-95 active:opacity-60 rotate-180"/> </button>
+            <button onClick={scrollNext}> <RightArrow className="w-2xl fill-white stroke-accent text-accent
+ transition:all duration-200
+ hover:scale-105 active:scale-95 active:opacity-60 "/> </button>
+        </div>
+
+    );
 }
+
+export default CarouselButtons
