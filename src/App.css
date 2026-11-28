@@ -34,3 +34,11 @@
 --spacing-2xl: clamp(8.000rem, calc(6.956rem + 4.870vw), 12.800rem);
 --spacing-3xl: clamp(16.000rem, calc(13.912rem + 9.740vw), 25.600rem);
 }
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}

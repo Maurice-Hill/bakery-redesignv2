@@ -3,7 +3,7 @@
 function ProductCard({product}) {
 
     return (
-        <a className="flex " href={product.link}>
+        <a className="flex shrink-0 snap-center" href={product.link}>
             <div className="flex flex-col gap-md  p-lg border border-tertiary-active bg-tertiary rounded-md shadow-xl
 transition-all duration-200 hover:shadow-lg  hover:-translate-y-1 hover:bg-tertiary-active
 w-[clamp(10rem,34vw,30rem)]">
