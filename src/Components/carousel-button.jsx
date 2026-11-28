@@ -1,9 +1,7 @@
 import RightArrow from "../assets/Baking Icons_Controls_RightArrow.svg?react";
 import { useEffect } from "react";
 
-function CarouselButtons({viewportRef,copyWidth, middleCopyStartPos, firstCardMiddle,lastCardMiddle}) {
-  const upperBoundary = middleCopyStartPos + copyWidth;
-    const lowerBoundary = middleCopyStartPos - copyWidth;
+function CarouselButtons({viewportRef,copyStride,  firstCardMiddle,lastCardMiddle}) {
 
     useEffect(() => {
 const viewport = viewportRef.current;
@@ -12,14 +10,14 @@ const viewport = viewportRef.current;
                 if (viewport.scrollLeft <= firstCardMiddle )
         {
                 viewport.style.scrollBehavior = "auto";
-            viewport.scrollLeft += copyWidth;
+            viewport.scrollLeft += copyStride;
             viewport.style.scrollBehavior = "smooth";
         }
 
-if (viewportRef.current?.scrollLeft >= lastCardMiddle )
+if (viewport.scrollLeft >= lastCardMiddle )
             {
                 viewport.style.scrollBehavior = "auto";
-            viewport.scrollLeft -= copyWidth;
+            viewport.scrollLeft -= copyStride;
             viewport.style.scrollBehavior = "smooth";
         }
 
@@ -30,7 +28,7 @@ if (viewportRef.current?.scrollLeft >= lastCardMiddle )
         return () => {
             viewport.removeEventListener("scrollend", handleScroll);
         }
-    },[copyWidth,lowerBoundary,upperBoundary,firstCardMiddle,lastCardMiddle])
+    },[copyStride,,firstCardMiddle,lastCardMiddle])
 
    function scrollBack() {
         viewportRef.current?.scrollBy({
