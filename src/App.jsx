@@ -45,14 +45,7 @@ Pull up a chair. There’s always room for you here.</p>
             ))}
       </section>
 
-        <Carousel>
-                <CarouselTrack>
-                    {products.map((product) => (
-                        <ProductCard key={product.id} product={product}/>
-                            ))}
-                </CarouselTrack>
-
-        </Carousel>
+        <Carousel/>
 
     </>
   )
