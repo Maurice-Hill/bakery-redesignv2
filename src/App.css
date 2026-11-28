@@ -2,21 +2,29 @@
 
 @theme {
 
---color-bg:#FEFEFE;
+--color-bg:#FFF1F5;
 --color-secondary:#E8B4B8;
---color-tertiary:#E8CAB4;
+--color-tertiary:#6C2E3F;
+--color-tertiarydark: #562532;
+--color-tertiary-active:#7E3A4D;
+--color-quaternary:#F7C7D4;
 --color-accent:#D4507A;
-
+--color-names:#F5E8E9;
+--color-prices:#E8C9CE;
+--color-description:#D6B8BD;
 
 --font-script: "Pacifico", cursive;
 --font-body: "Montserrat", sans-serif;
 
 
 --text-body: clamp(1.12rem, calc(1.065rem + 0.279vw), 1.40rem);
+--text-h6: clamp(0.844rem, calc(0.799rem + 0.209vw), 1.05rem);
+--text-h5: clamp(1.125rem, calc(1.065rem + 0.279vw), 1.40rem);
 --text-h4: clamp(1.50rem, calc(1.420rem + 0.372vw), 1.87rem);
 --text-h3: clamp(2.00rem, calc(1.893rem + 0.496vw), 2.49rem);
 --text-h2: clamp(2.66rem, calc(2.523rem + 0.661vw), 3.32rem);
 --text-h1: clamp(3.55rem, calc(3.363rem + 0.881vw), 4.42rem);
+
 
 --spacing-xs: clamp(0.250rem, calc(0.217rem + 0.152vw), 0.400rem);
 --spacing-sm: clamp(0.500rem, calc(0.435rem + 0.304vw), 0.800rem);

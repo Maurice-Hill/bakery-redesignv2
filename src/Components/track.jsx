@@ -1,7 +1,7 @@
 
 function Track({children}) {
     return (
-        <div className="flex flex-row">
+        <div className="flex flex-row gap-xl w-max  ">
             {children}
         </div>
     );
