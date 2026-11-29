@@ -4,11 +4,6 @@ import product from "./Data/data.jsx";
 import heroImage from "./assets/heroImage.jpg";
 import Header from "./Components/header.jsx";
 import Carousel from './Components/carousel.jsx';
-import CarouselViewport from './Components/carousel-viewport.jsx';
-import CarouselTrack from './Components/track.jsx';
-import CarouselControls from './Components/carousel-button.jsx';
-import ProductCard from './Components/productCard.jsx';
-import products from './Data/products.jsx';
 function App() {
 
   return (
@@ -36,7 +31,6 @@ Pull up a chair. There’s always room for you here.</p>
             <img className="w-full h-full object-cover rounded-t-full pr-2" src={heroImage} alt="A table filled with sweets"/>
                    </section>
 
-
                 {/*Product Section*/}
         <section className="my-5 flex flex-col gap-md ">
             <h3 className="text-h2 text-center p-lg font-script font-bold"> Our Picks </h3>
@@ -47,6 +41,31 @@ Pull up a chair. There’s always room for you here.</p>
 
         <Carousel/>
 
+        <footer className='bg-footer'>
+            <div>
+                <div></div>
+                <div><img src='' alt='Cupcake Icon'/></div>
+                <div></div>
+
+            </div>
+
+                <div className='grid grid-cols-3'>
+                    <div className='flex flex-col gap-sm'>
+                        <h5 className='block text-h5 font-body font-medium text-names'> Bakery Hours</h5>
+                        <span className='block text-h6 text-description'> Monday-Saturday: 9:00 A.M - 4:00 P.M </span>
+                    </div>
+
+                    <div>
+                        <h4 className='text-h4 font-body text-names'> About Us </h4>
+                        <p className='font-body text-description'> Lorem Ipsum </p>
+                    </div>
+
+                    <div>
+                        <h5 className='text-h5 font-body font-medium text-names'> Pay us a Visit </h5>
+                        <span className='text-description'> Crown Point, IN </span>
+                    </div>
+                </div>
+            </footer>
     </>
   )
 }
