@@ -1,38 +1,67 @@
 import RightArrow from "../assets/Baking Icons_Controls_RightArrow.svg?react";
-import { useEffect,useState } from "react";
+import { useEffect,useRef} from "react";
 
 function CarouselButtons({viewportRef,copyStride, firstCardMiddle,lastCardMiddle, onCorrection,measurementsValid}) {
-
+const correctionLock = useRef(false);
     useEffect(() => {
         const viewport = viewportRef.current;
 
             if (!viewport) return;
 
-
         function handleScroll() {
 
- if (!measurementsValid) return;
+ if (!measurementsValid || correctionLock.current) return;
+
+  const track = viewport.querySelector("[data-carousel-track]");
+    if (!track) return;
+
+const trackRect = track.getBoundingClientRect();
+
+    const viewportRightInTrackSpace =
+        viewport.getBoundingClientRect().right - trackRect.left;
+
+const viewportRect = viewport.getBoundingClientRect();
+
+const viewportLeftInTrackSpace =
+    viewportRect.left + viewport.clientLeft - trackRect.left;
+
+console.log({
+    scrollLeft: viewport.scrollLeft,
+    viewportWidth: viewport.clientWidth,
+    viewportRight: viewport.scrollLeft + viewport.clientWidth,
+    firstBoundary: firstCardMiddle,
+    lastBoundary: lastCardMiddle,
+    firstCondition: viewport.scrollLeft + viewport.clientWidth <= firstCardMiddle,
+    lastCondition: viewport.scrollLeft + viewport.clientWidth >= lastCardMiddle
+});
 // Copy 1's last card reaches the left edge
-                if (viewport.scrollLeft + viewport.clientWidth <= firstCardMiddle )
+                if (viewportLeftInTrackSpace <= firstCardMiddle )
             {
 
+                correctionLock.current = true;
                 onCorrection(true)
 
                 //move forward a copy
                 viewport.style.scrollBehavior = "auto";
             viewport.scrollLeft += copyStride;
-            viewport.style.scrollBehavior = "smooth";
-
 
               requestAnimationFrame(() => {
-                    requestAnimationFrame(() => onCorrection(false));
+                  requestAnimationFrame(() =>{
+            viewport.style.scrollBehavior = "smooth";
+                      correctionLock.current = false;
+                      onCorrection(false);
+                  } );
+
                 });
+                console.log(`handleScroll TRIGGERED\nCopyStride:${copyStride}\nclientWidth:${viewport.clientWidth}`);
         }
 
             // Copy 3's first card reaches the right edge
-else if (viewport.scrollLeft + viewport.clientWidth >= lastCardMiddle )
+else if (viewportRightInTrackSpace >= lastCardMiddle )
             {
             onCorrection(true)
+
+
                 viewport.style.scrollBehavior = "auto";
             viewport.scrollLeft -= copyStride;
                 viewport.style.scrollBehavior = "smooth";
@@ -63,8 +92,6 @@ if (!viewport) return;
 
 const card = viewport.querySelector("a");
 if (!card) return;
-
-    if (!viewport || !card) return;
 
     const cardWidth = card.getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(card.parentElement).gap);

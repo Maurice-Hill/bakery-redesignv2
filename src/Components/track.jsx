@@ -1,8 +1,7 @@
 import products from "../Data/products";
 import ProductCard from "./productCard";
 import { useRef,useEffect, useState } from "react";
-function Track({viewport,onStrideChange,fMiddle,lMiddle,transitionEnabled
-                ,setMeasurementsValid}) {
+function Track({viewportRef,onMeasurementsChange,transitionEnabled}) {
 const [selectedIndex, setSelectedIndex] = useState(-1);
 
 const trackRef = useRef(null);
@@ -12,7 +11,7 @@ const trackRef = useRef(null);
 
 
     function initializePosition() {
-        viewport.current.scrollLeft= copyPosition.current;
+        viewportRef.current.scrollLeft= copyPosition.current;
     }
 
     function calculateMeasurements() {
@@ -21,15 +20,15 @@ const startCopy = copyRefs.current[0];
 const middleCopy = copyRefs.current[1];
 const endCopy = copyRefs.current[2];
 
-if (!startCopy || !middleCopy || !endCopy || !viewport.current) return;
+if (!startCopy || !middleCopy || !endCopy || !viewportRef.current) return;
 
 
 const trackRect = trackRef.current.getBoundingClientRect();
 
+
 const copyMeasurements = {
     first: startCopy.getBoundingClientRect().left - trackRect.left,
     middle: middleCopy.getBoundingClientRect().left - trackRect.left,
-    last: endCopy.getBoundingClientRect().left - trackRect.left,
 
 };
         copyMeasurements.stride =
@@ -42,39 +41,35 @@ const firstCardRect = firstCard.getBoundingClientRect();
 const lastCardRect = lastCard.getBoundingClientRect();
 
 
-        onStrideChange(copyMeasurements.stride);
-// Offset of the copy's center from the viewport's center
 
 // screen start pos
 copyPosition.current =
             (copyMeasurements.middle + middleCopy.offsetWidth / 2) -
-            viewport.current.clientWidth / 2
+            viewportRef.current.clientWidth / 2
         ;
-
 
         const firstCardMiddle = firstCardRect.left - trackRect.left
               + (firstCardRect.width / 2);
 
         const lastCardMiddle = lastCardRect.left - trackRect.left
-              + (lastCardRect.width / 2)
+              + (lastCardRect.width / 2);
 
-        fMiddle(firstCardMiddle);
-        lMiddle(lastCardMiddle);
-
+  onMeasurementsChange({
+            copyStride:copyMeasurements.stride,
+            firstCardBoundary:firstCardMiddle,
+            lastCardBoundary:lastCardMiddle,
+      valid:true
+      })
 
         console.log(`measurements calculated. FirstCardMiddle:${firstCardMiddle}\nLastCardMiddle:${lastCardMiddle}
 \n copyStride:${copyMeasurements.stride}
-\n scrollLeft:${viewport.current.scrollLeft}`  )
+\n scrollLeft:${viewportRef.current.scrollLeft}`  )
 
-        recalcComplete();
     }
 
-    function recalcComplete() {
-        setMeasurementsValid(true);
-    }
-
+// Measurement Lifecycle
     useEffect(() => {
-    const viewportElement = viewport.current;
+    const viewportElement = viewportRef.current;
         const trackElement = trackRef.current;
 
         if (!viewportElement || !trackElement) return;
@@ -86,7 +81,10 @@ copyPosition.current =
 
  const observer = new ResizeObserver(() => {
 
-                    setMeasurementsValid(false);
+     onMeasurementsChange(previous => ({
+         ...previous,
+         valid:false
+     }))
 
             calculateMeasurements();
 
@@ -104,7 +102,7 @@ copyPosition.current =
 
     // Selection Behavior
 useEffect(() => {
-    const viewportElement = viewport.current;
+    const viewportElement = viewportRef.current;
 
     if (!viewportElement) return;
 
@@ -160,7 +158,7 @@ useEffect(() => {
 }, []);
 
     return (
-        <div ref={trackRef} className="flex flex-row gap-2xl w-max  ">
+        <div ref={trackRef} data-carousel-track className="flex flex-row gap-2xl w-max  ">
 
             {[1,2,3].map((copy,index) => (
 
