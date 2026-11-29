@@ -133,13 +133,40 @@ if (!viewport) return;
 
     return(
 
-        <div className="flex justify-center gap-md p-sm">
-            <button onClick={scrollBack}>  <RightArrow className="w-2xl fill-white stroke-accent text-accent
- transition:all duration-200
- hover:scale-105 active:scale-95 active:opacity-60 rotate-180"/> </button>
-            <button onClick={scrollNext}> <RightArrow className="w-2xl fill-transparent stroke-accent text-accent
- transition:all duration-200
- hover:scale-105 active:scale-95 active:opacity-60 "/> </button>
+        <div className="hidden absolute inset-y-0 left-0 right-0 md:flex justify-between gap-md p-sm pointer-events-none">
+            <button className="pointer-events-auto p-lg rounded-full" onClick={scrollBack}>  <svg
+    className="w-20 h-20 text-accent transition-transform duration-200
+    hover:scale-110 active:scale-95
+ pointer-events-auto rotate-180 "
+    viewBox="0 0 24 24"
+>
+    <path
+        d="M9 18 L15 12 L9 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+    />
+             </svg>
+            </button>
+
+            <button className="pointer-events-auto p-lg rounded-full" onClick={scrollNext}>
+             <svg
+    className="w-20 h-20 text-accent transition-transform duration-200
+    hover:scale-110 active:scale-95 "
+    viewBox="0 0 24 24"
+>
+    <path
+        d="M9 18 L15 12 L9 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+    />
+             </svg>
+            </button>
         </div>
 
     );
