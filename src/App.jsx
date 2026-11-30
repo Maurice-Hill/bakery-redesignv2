@@ -26,7 +26,7 @@ function App() {
 
     <div className="flex gap-md my-2">
         <button className="bg-accent text-bg text-xl cursor-pointer rounded-full p-3 transition-transform duration-200 hover:scale-105 "> Order Now </button>
-                    <button className="bg-transparent text-xl text-bg  border-1 transition duration-200 hover:scale-105 cursor-pointer rounded-lg p-2"> Explore Our Menu </button>
+                    <button className="bg-transparent text-xl text-bg  border transition duration-200 hover:scale-105 cursor-pointer rounded-lg p-2"> Explore Our Menu </button>
                 </div>
 
                 </div>
@@ -40,8 +40,8 @@ function App() {
                 {/*Product Section*/}
         <section className="my-5 flex flex-col gap-md ">
             <h3 className="text-h2 text-center p-lg font-script font-bold"> Our Picks </h3>
-            {product.map((product) => (
-                <Featured key={product.id} product={product} />
+            {product.map((item) => (
+                <Featured key={item.id} product={item} />
             ))}
       </section>
 

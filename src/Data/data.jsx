@@ -12,7 +12,7 @@ const product = [
     phrase:"Handcrafted cakepops in seasonal flavors and custom designs.",
         icon:cakepopIcon,
     img:cPopImage,
-    description:"",
+    description:"Three Cakepops",
         imgSide:'left'
     },
 
@@ -22,7 +22,7 @@ const product = [
         phrase:"Soft-baked, decorated to order. Perfect for any gathering.",
         icon:cookieIcon,
         img:CookieImage,
-        description:"",
+        description:"A pile of cookies with crumbs lying around",
         imgSide:'right'
     },
 

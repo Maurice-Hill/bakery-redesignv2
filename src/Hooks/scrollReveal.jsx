@@ -9,32 +9,35 @@ function useReveal() {
   const el = ref.current;
         if (!el) return;
 
-  // If already in the viewport on mount, skip the animation
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
+ let rafId;
+    let observer;
+
+    rafId = requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setVisible(true);
+        return; // already in view, nothing to observe
+      }
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
             setVisible(true);
-            return;
-        }
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.4, rootMargin: '0px 0px -10% 0px' }
+      );
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setVisible(true);
-                    observer.unobserve(entry.target);
+      observer.observe(el);
+    });
 
-                }
-            },
-            { threshold: 0.40 }
-        );
-
-        if (ref.current) {
-            observer.observe(ref.current);
-        }
-
-        return () => observer.disconnect();
-
-    }, []);
-
+    // ← THIS is the cleanup React actually uses
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
+  }, []);
     return [ref,visible];
 
 }
