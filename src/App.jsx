@@ -20,12 +20,12 @@ function App() {
                     </h2>
 
 
-                    <p className="text-h4 font-semibold wrap-normal w-5/7 ">Freshly baked bread, crisp autumn air, and a little warmth.
+                    <p className="text-h4 text balance font-semibold wrap-normal w-5/7 ">Freshly baked bread, crisp autumn air, and a little warmth.
     Pull up a chair. There’s always room for you here.</p>
 
 
     <div className="flex gap-md my-2">
-        <button className="bg-accent text-bg text-xl cursor-pointer rounded-full p-3 transition-transform duration-200 hover:scale-105 "> Order Now </button>
+        <button className="bg-accent text-bg text-xl cursor-pointer rounded-full p-3 transition-transform duration-200 hover:scale-105 "> Place a Custom Order  </button>
                     <button className="bg-transparent text-xl text-bg  border transition duration-200 hover:scale-105 cursor-pointer rounded-lg p-2"> Explore Our Menu </button>
                 </div>
 

@@ -1,4 +1,3 @@
-import RightArrow from "../assets/Baking Icons_Controls_RightArrow.svg?react";
 import { useEffect,useRef} from "react";
 
 function CarouselButtons({viewportRef,copyStride, firstCardMiddle,lastCardMiddle, onCorrection,measurementsValid}) {

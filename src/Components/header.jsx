@@ -10,7 +10,7 @@ function Header () {
           <section className="flex flex-row justify-between p-sm ">
 
 
-              <h1 className="font-script text-accent text-h3 "> Bakery Name  </h1>
+              <h1 className="font-script text-accent text-h3 "> Bake & Drizzle   </h1>
 
 
               {/* Desktop Navigation */}

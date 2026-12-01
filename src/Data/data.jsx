@@ -1,5 +1,5 @@
 import cPopImage from "../assets/cPop.jpg";
-import CookieImage from "../assets/Cookie.jpg";
+import CookieImage from "../assets/Cookie.png";
 import CTreatsImage from "../assets/CTreats.jpg";
 import cookieIcon from "../assets/Baking Icons_Cookie.svg";
 import cakepopIcon from "../assets/Baking Icons_CPOP.svg";
