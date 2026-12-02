@@ -15,8 +15,8 @@ function App() {
             <div className="grid grid-cols-1 md:grid-cols-2  gap-lg  mx-auto">
 
                 <div className="flex flex-col justify-center items-center text-center gap-md max-w-max p-2 self-center ">
-                    <h2 className="text-h2 max-w-fit"> <span className="font-script">Warm Bakes,</span><br/>
-                        Warm Hearts.
+                    <h2 className="text-h2 max-w-fit">
+                        Home of Delectable Desserts & <span className="font-script">Scrumptious Food</span>
                     </h2>
 
 
@@ -54,15 +54,17 @@ function App() {
 
                     <div className='flex flex-col gap-xs text-description font-body font-semibold'>
                         <h5 className='block text-h5 font-body font-semibold text-names'> Bakery Hours</h5>
-                        <span className='block text-h6 text-description'> Monday-Saturday:  </span>
-                        <span className='block text-h6 text-description'>9:00 A.M - 4:00 P.M </span>
+                        <span className='block text-h6 text-description'> Sunday-Tuesday: Closed  </span>
+                        <span className='block text-h6 text-description'> Wednesday: 12PM-5PM</span>
+                        <span className='block text-h6 text-description'> Thursday-Friday: 11:00AM-5:00PM </span>
+                        <span className='block text-h6 text-description'> Saturday: 11:00AM-3PM </span>
                     </div>
 
 
                     <div className='flex flex-col gap-xs text-description font-body font-semibold'>
                         <h5 className=' text-h5 font-body font-semibold text-names '> Pay us a Visit </h5>
-                        <span className='text-description block'> Crown Point, IN </span>
-                        <span className='text-description font-body font-semibold '> +1 111 221 3123 </span>
+                        <span className='text-description block'> 4144 Broadway, Gary, IN </span>
+                        <span className='text-description font-body font-semibold '> +1 219-239-2698 </span>
                     </div>
 
                 <div className='flex flex-col gap-xs text-description font-body font-semibold '>

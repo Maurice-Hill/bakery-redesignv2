@@ -1,40 +1,29 @@
-import cPopImage from "../assets/cPop.jpg";
-import CookieImage from "../assets/Cookie.png";
-import CTreatsImage from "../assets/CTreats.jpg";
-import cookieIcon from "../assets/Baking Icons_Cookie.svg";
-import cakepopIcon from "../assets/Baking Icons_CPOP.svg";
-import dippedIcon from "../assets/Baking Icons_SBerry.svg";
+import cupCakeIcon from "../assets/Baking Icons_Footer.svg";
+import sBerryCupcake from "../assets/SBerryCupcake.jpg";
+import CakeIMG from "../assets/Cake.jpg";
+import cakeIcon from "../assets/Cake Icon.svg";
 const product = [
 
     {
-        id:'cakepops',
-    category:"Cake Pops",
-    phrase:"Handcrafted cakepops in seasonal flavors and custom designs.",
-        icon:cakepopIcon,
-    img:cPopImage,
+        id:'Cupcakes',
+    category:"Cupcakes",
+    phrase:"Handcrafted cupcakes in seasonal flavors and custom designs.",
+        icon:cupCakeIcon,
+    img:sBerryCupcake,
     description:"Three Cakepops",
         imgSide:'left'
     },
 
     {
-        id:'cookies',
-        category:"Cookies",
+        id:'Cakes',
+        category:"Cakes",
         phrase:"Soft-baked, decorated to order. Perfect for any gathering.",
-        icon:cookieIcon,
-        img:CookieImage,
-        description:"A pile of cookies with crumbs lying around",
+        icon:cakeIcon,
+        img:CakeIMG,
+        description:"A louisiana crunch cake",
         imgSide:'right'
     },
 
-    {
-        id:'dipped-treats',
-      category:"Dipped Treats",
-        phrase:"Chocolate-dipped strawberries, pretzels, and more.",
-        icon:dippedIcon,
-        img:CTreatsImage,
-        description:"",
-        imgSide: 'left'
-    }
-]
+   ]
 
 export default product;

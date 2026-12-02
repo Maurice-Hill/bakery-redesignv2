@@ -11,7 +11,7 @@ function Featured({product}) {
         >
           <div className="flex-1 aspect-3/2 overflow-hidden">
     <img
-        className={`w-full h-full object-contain
+        className={`w-full h-full object-contain mix-blend-multiply
         [transition:opacity_800ms_ease-out_200ms,translate_800ms_ease-out_200ms]
         ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}
         src={product.img}
